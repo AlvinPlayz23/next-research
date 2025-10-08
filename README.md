@@ -1,98 +1,85 @@
-# DeepSeek V3.2 Sparse Attention Research
+# Qwen3-Next Research
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/6AbXGpKTwN)
 
-Experimental implementation and analysis of DeepSeek V3.2's sparse attention mechanisms. This repository contains systematic experiments comparing sparse vs dense attention across different architectures and sequence lengths.
-
-**📖 Blog Post**: [DeepSeek Sparse Attention](https://opensuperintelligencelab.com/blog/deepseek-sparse-attention/)
+Research implementation of Qwen3-Next model architecture with Mixture of Experts. This repository contains the Qwen3-Next model implementation for training and experimentation.
 
 ## 🎯 Overview
 
-This repository implements and evaluates DeepSeek V3.2's sparse attention innovations:
+This repository implements Qwen3-Next's advanced architecture:
 
-- **Lightning Indexer**: Token relevance scoring mechanism
-- **Top-K Selection**: Dynamic sparse attention patterns  
-- **Multi-Head Latent Attention (MHLA)**: Efficient KV compression
-- **Mixture of Experts Integration**: MoE with sparse attention
-
-## 🔬 Experiments
-
-### Experiment 1: Sparse vs Classic Attention
-**Location**: `experiments/exp1_sparse_vs_classic_attention/`
-
-Compares DeepSeek sparse attention against standard dense attention.
-
-**Key Findings**:
-- Sparse attention **dramatically outperforms** classic attention (139-302% better loss)
-- Benefits increase with sequence length (256 tokens: 302% improvement)
-- Same training speed, better regularization effect
-
-**Results**: Sparse achieves 68.4% accuracy vs 7.6% for classic at 256 tokens.
-
-### Experiment 2: MHLA + Sparse Comparison  
-**Location**: `experiments/exp2_mhla_sparse_comparison/`
-
-Tests whether sparse selection improves DeepSeek's already-efficient MHLA.
-
-**Key Findings**:
-- **Mixed results**: Sparse helps short sequences (12% better at 64 tokens)
-- **Hurts long sequences**: -41% worse at 1024 tokens vs baseline MHLA
-- **MHLA alone is optimal**: Latent compression already provides sparsity benefits
-
-**Results**: Baseline MHLA achieves 32.2% accuracy vs sparse's 10.7% at 1024 tokens.
+- **Hybrid Attention**: Combination of full attention and linear attention layers
+- **Gated Delta Net**: Efficient linear attention mechanism
+- **Mixture of Experts (MoE)**: Sparse expert routing with shared experts
+- **RoPE Embeddings**: Rotary position embeddings for better positional encoding
 
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/yourusername/deepseek-sparse-attention-research.git
-cd deepseek-sparse-attention-research
+git clone https://github.com/yourusername/qwen3-next-research.git
+cd qwen3-next-research
 pip install -r requirements.txt
 
-# Run Experiment 1 (Sparse vs Classic)
-cd experiments/exp1_sparse_vs_classic_attention
-python run_experiment.py
-
-# Run Experiment 2 (MHLA + Sparse)  
-cd experiments/exp2_mhla_sparse_comparison
-python run_experiment.py
+# Train the MoE model (~4B parameters)
+python train_moe.py
 ```
+
+**📖 Documentation:**
+- **[QUICK_START.md](QUICK_START.md)** - Get started in 3 commands ⚡
+- **[HOW_TO_RUN.md](HOW_TO_RUN.md)** - Comprehensive training guide 📚
+- **[MODEL_CONFIGS.md](MODEL_CONFIGS.md)** - Pre-configured model sizes 🎛️
+- **[MIGRATION_NOTES.md](MIGRATION_NOTES.md)** - Architecture details 🏗️
+
+**🧮 Tools:**
+- **`python calculate_params.py`** - Estimate model size and memory requirements
+
+## 📊 Model Specifications
+
+**Current Configuration (~4B Parameters):**
+- Hidden Dimension: 2048
+- Layers: 32
+- Attention Heads: 32
+- MoE Experts: 16 (top-2 routing)
+- Sequence Length: 1024 tokens
+- Estimated VRAM: 16-20GB
+
+**Easily adjustable** - See `configs/moe_config.py` to scale up or down
 
 ## 🏗️ Repository Structure
 
 ```
 ├── models/                    # Core implementations
-│   ├── components.py         # Sparse attention components
-│   ├── layers.py            # Standard attention layers
-│   └── moe_llm.py          # MoE + sparse attention models
-├── experiments/              # Research experiments
-│   ├── exp1_sparse_vs_classic_attention/
-│   └── exp2_mhla_sparse_comparison/
+│   ├── components.py         # MoE components (experts, routers)
+│   ├── layers.py            # Transformer layers with MoE
+│   └── moe_llm.py          # Complete MoE LLM model
 ├── training/                 # Training utilities
+│   ├── trainer.py           # Training loop
+│   └── evaluation.py        # Evaluation metrics
 ├── data/                     # Data processing
-└── configs/                  # Configuration files
+│   ├── dataset.py           # Dataset classes
+│   └── loader.py            # Data loading utilities
+├── configs/                  # Configuration files
+│   └── moe_config.py        # MoE model configuration
+├── optimizers/               # Custom optimizers
+├── utils/                    # Utility functions
+├── configuration_qwen3_next.py  # Qwen3-Next configuration
+└── modeling_qwen3_next.py       # Qwen3-Next model implementation
 ```
 
-## 📊 Key Results Summary
+## 🔑 Key Features
 
-| Experiment | Architecture | Sequence Length | Sparse vs Baseline | Key Insight |
-|------------|-------------|-----------------|-------------------|-------------|
-| Exp 1 | Standard Attention | 256 tokens | 302% better loss | Sparse dramatically improves standard attention |
-| Exp 2 | MHLA | 1024 tokens | 41% worse loss | MHLA alone is more effective than MHLA + sparse |
-
-## 🔑 Research Insights
-
-1. **Sparse attention is not just about speed** - it provides superior learning through forced selectivity
-2. **MHLA's latent compression** already captures most benefits of token-level sparsity  
-3. **Double compression (latent + sparse)** can be too aggressive for long contexts
-4. **Architecture matters**: Sparse helps standard attention but may hurt already-optimized MHLA
+1. **Hybrid Attention Architecture** - Combines full attention and linear attention for efficiency
+2. **Gated Delta Net** - Advanced linear attention mechanism with gating
+3. **Sparse MoE** - Mixture of Experts with top-k routing and shared experts
+4. **Flexible Configuration** - Easy to customize model architecture and training parameters
 
 ## 🤝 Contributing
 
 We welcome contributions in:
-- Novel sparse attention patterns
-- Hardware-specific optimizations  
-- Theoretical analysis
-- Domain-specific applications
+- Model architecture improvements
+- Training optimizations
+- New experiments and benchmarks
+- Documentation improvements
 
 ## 📄 License
 
@@ -100,11 +87,11 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## 🙏 Acknowledgments
 
-- **DeepSeek Team** for V3.2 architecture innovations
-- **Open Superintelligence Lab** for research collaboration
+- **Qwen Team** for the Qwen3-Next architecture
+- **Alibaba Group** for open-sourcing the model
 
 ---
 
-**Ready to explore sparse attention?** Start with [Experiment 1](#experiment-1-sparse-vs-classic-attention) or read our [detailed blog post](https://opensuperintelligencelab.com/blog/deepseek-sparse-attention/).
+**Ready to train Qwen3-Next?** Start with `python train_moe.py`
 
 **Happy Researching! 🚀🧠**
